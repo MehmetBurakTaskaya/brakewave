@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brakewave: why do traffic jams appear out of nowhere?</title>
+    <meta
+      name="description"
+      content="Three identical ring roads, the same drivers, three driving styles. One driver taps the brakes. In one lane nothing happens, in another a jam is born and starts travelling backwards."
+    />
+    <meta name="author" content="Mehmet Burak Taşkaya" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Why do traffic jams appear out of nowhere?" />
+    <meta
+      property="og:description"
+      content="Three ring roads, three driving styles, one tap on the brakes. An interactive simulation."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mehmetburaktaskaya.github.io/brakewave/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before first paint so a dark-mode visitor never sees a light flash.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the simulation</a>
+
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1>Why do traffic jams appear out of nowhere?</h1>
+        <p class="deck">
+          Three identical ring roads with the same drivers on them, car for car. Ten seconds in, one
+          driver touches the brake for a moment. That is the only thing that ever happens.
+        </p>
+      </div>
+      <button class="quiet" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" id="stage" aria-label="Simulation">
+        <div class="transport">
+          <button class="primary" id="play" type="button" aria-keyshortcuts="Space">Pause</button>
+          <button id="restart" type="button" aria-keyshortcuts="R">Restart</button>
+          <button id="tap" type="button" aria-keyshortcuts="B">Tap the brakes</button>
+          <button id="skip" type="button" aria-keyshortcuts="S">Skip to the end</button>
+
+          <div class="stepper" role="group" aria-label="Time scale">
+            <button id="slower" type="button" aria-label="Slower" aria-keyshortcuts="[">−</button>
+            <output id="speed" aria-live="off">8×</output>
+            <button id="faster" type="button" aria-label="Faster" aria-keyshortcuts="]">+</button>
+          </div>
+
+          <div class="seed">
+            <label for="seed">Seed</label>
+            <input id="seed" type="number" min="0" max="999999" step="1" inputmode="numeric" />
+            <button id="reseed" type="button" aria-keyshortcuts="N">New seed</button>
+          </div>
+        </div>
+
+        <div id="lanes"></div>
+
+        <div class="verdict" id="verdict" aria-live="polite">
+          <p class="verdict-line" id="verdict-line"></p>
+          <p class="verdict-detail" id="verdict-detail"></p>
+        </div>
+
+        <div class="tries" aria-label="Setups to try">
+          <span class="tries-label">Try</span>
+          <button type="button" data-preset="default">The default three</button>
+          <button type="button" data-preset="absorb">
+            Typical drivers with 0, 10 and 20% smoothing cars
+          </button>
+          <button type="button" data-preset="reflexes">Same short gap, quicker reflexes</button>
+          <button type="button" data-preset="quiet">Half as many cars</button>
+          <button type="button" data-preset="untouched">Nobody brakes</button>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <ul>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <rect x="1" y="4" width="16" height="8" rx="2.5" fill="currentColor" />
+              </svg>
+              At cruising speed
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <rect x="1" y="4" width="16" height="8" rx="2.5" fill="var(--accent)" />
+              </svg>
+              Held up or stopped
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <path d="M5 0h8l-4 5z" fill="currentColor" />
+                <rect x="1" y="7" width="16" height="8" rx="2.5" fill="currentColor" />
+              </svg>
+              The driver who taps the brakes
+            </li>
+            <li>
+              <svg viewBox="0 0 18 16" aria-hidden="true">
+                <rect
+                  x="1.75"
+                  y="4.75"
+                  width="14.5"
+                  height="6.5"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+              Smoothing car
+            </li>
+          </ul>
+          <p>
+            Each ring is cut open and laid flat: cars leave on the right and come back on the left.
+            The field under each road is that road’s history, newest at the bottom. Every car draws
+            a line as it goes, faint while it is moving freely and amber while it is held up. A jam
+            shows as an amber band, and the band leans to the left: it travels against the traffic
+            while every car in it keeps going right. The dot marks the tap.
+          </p>
+        </div>
+      </section>
+
+      <aside class="settings" aria-label="Settings">
+        <details id="settings-details">
+          <summary>Settings</summary>
+          <form id="settings" onsubmit="return false;"></form>
+          <div class="settings-actions">
+            <button id="copy-link" type="button">Copy link to this setup</button>
+            <button id="reset" type="button">Reset settings</button>
+            <button id="shortcuts-open" type="button" aria-keyshortcuts="?">
+              Keyboard shortcuts
+            </button>
+          </div>
+        </details>
+      </aside>
+
+      <section class="panel stability" id="stability" aria-labelledby="stability-title">
+        <div class="panel-head">
+          <h2 id="stability-title">Where the road turns on you</h2>
+          <p>
+            The same test, a few thousand times. Each cell is a ring of identical drivers at one
+            density and one headway; one of them taps the brakes, and four minutes later the map
+            records what is left of it. One map per lane, because each style brings its own
+            reflexes. The ring marks where that lane is right now.
+          </p>
+        </div>
+        <div class="stability-controls">
+          <button class="primary" id="map-run" type="button" aria-keyshortcuts="M">
+            Run the sweep again
+          </button>
+          <p id="map-status" role="status"></p>
+        </div>
+        <div class="maps" id="maps"></div>
+        <ul class="map-key" aria-label="Map colours">
+          <li><span class="swatch swatch-calm"></span>The tap dies out</li>
+          <li><span class="swatch swatch-ripple"></span>A ripple that keeps going</li>
+          <li><span class="swatch swatch-jam"></span>Stop-and-go</li>
+        </ul>
+        <p class="stability-summary" id="map-summary"></p>
+      </section>
+
+      <section class="panel how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="prose">
+          <div>
+            <h3>Every driver follows one rule</h3>
+            <p>
+              A car only looks at the car in front. From its own speed <var>v</var>, the gap
+              <var>s</var> and the closing speed <var>Δv</var> it works out an acceleration:
+            </p>
+            <p class="equation">
+              <var>dv/dt</var> = <var>a</var> · [ 1 − (<var>v</var> / <var>v</var><sub>0</sub>)<sup
+                >4</sup
+              >
+              − (<var>s</var>* / <var>s</var>)<sup>2</sup> ]
+            </p>
+            <p class="equation">
+              <var>s</var>* = <var>s</var><sub>0</sub> + <var>v</var> <var>T</var> + <var>v</var>
+              <var>Δv</var> / (2 √(<var>a</var> <var>b</var>))
+            </p>
+            <p>
+              This is the Intelligent Driver Model of Treiber, Hennecke and Helbing.
+              <var>v</var><sub>0</sub> is the speed the driver would like to do, <var>T</var> the
+              headway they try to keep, <var>a</var> how hard they accelerate, <var>b</var> how hard
+              they are comfortable braking, and <var>s</var><sub>0</sub> the two metres they leave
+              at a standstill. Cars are five metres long.
+            </p>
+            <h3>They see the road a moment late</h3>
+            <p>
+              The gap and the speeds that go into the rule are the ones from a reaction time
+              <var>τ</var> ago. That delay is what turns a tap into a jam: by the time a driver
+              responds, the situation has moved on, so they brake a little harder than the car ahead
+              did, and the next driver a little harder again.
+            </p>
+            <p>
+              The one thing that is not delayed is an emergency. A driver never goes faster than the
+              speed from which a full stop at 8&nbsp;m/s² would still end behind the car in front.
+              Each lane counts how often that was needed.
+            </p>
+            <h3>Same people, different habits</h3>
+            <p>
+              The seed decides how each driver differs from the typical one, and it decides this
+              once for all three lanes. A lane’s style then scales the typical driver:
+            </p>
+            <table class="style-table" id="style-table">
+              <thead>
+                <tr>
+                  <th scope="col">Style</th>
+                  <th scope="col">Headway</th>
+                  <th scope="col">Reaction</th>
+                  <th scope="col">Accel.</th>
+                  <th scope="col">Braking</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p>
+              Every lane starts in its own steady state, all cars at one speed with exactly the gaps
+              they want. Drivers who accept a shorter gap can go faster on the same road, so the
+              tailgaters set off quickest.
+            </p>
+            <h3>Smoothing cars</h3>
+            <p id="smoothing-note"></p>
+          </div>
+          <div>
+            <h3>What this leaves out</h3>
+            <p>
+              A great deal. There is one lane and nobody can overtake or change lanes. Nobody joins
+              or leaves, so the road is exactly as busy at the end as at the start; on a real
+              motorway a jam can drain away downstream, here it has nowhere to go. Every vehicle is
+              a five-metre car.
+            </p>
+            <p>
+              Drivers watch one car, not the brake lights three cars ahead, and they never get
+              distracted, tired or impatient: the reaction delay is the same every time. Emergency
+              braking is instant and always enough, which is kind to the tailgaters. With these
+              reflexes at these gaps, real ones would occasionally meet.
+            </p>
+            <p>
+              The start is also cleaner than any real road. Every lane begins perfectly balanced and
+              stays that way until someone brakes. A real road never is; in the unstable lanes any
+              wobble at all would have done the job of the tap.
+            </p>
+            <h3>How the numbers are measured</h3>
+            <p>
+              Average speed is the distance all cars have covered since the start, divided by the
+              time. Flow is that speed times the density of the ring. A car counts as standing still
+              below about 1&nbsp;km/h.
+            </p>
+            <p>
+              For the wave speed, the speeds along the road are compared with the same picture six
+              seconds earlier; the shift that lines the two up best is how far the pattern moved.
+              Negative numbers run against the traffic.
+            </p>
+            <h3>How to read them</h3>
+            <p>
+              As behaviour, not as a forecast. The parameters are round numbers from the
+              car-following literature and a ring is not a motorway. What survives moving the
+              sliders is the mechanism: a jam needs no cause bigger than one brake light, it is
+              built by the drivers behind it, and whether it grows depends on how long they take to
+              react compared with the gap they keep.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Made by
+        <a href="https://github.com/MehmetBurakTaskaya" rel="author">Mehmet Burak Taşkaya</a>. One
+        of a few small simulations of everyday questions.
+        <a href="https://github.com/MehmetBurakTaskaya/brakewave">Source on GitHub</a>, MIT
+        licensed.
+      </p>
+    </footer>
+
+    <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <dl>
+        <div>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Play or pause</dd>
+        </div>
+        <div>
+          <dt><kbd>B</kbd></dt>
+          <dd>Tap the brakes</dd>
+        </div>
+        <div>
+          <dt><kbd>R</kbd></dt>
+          <dd>Restart with the same seed</dd>
+        </div>
+        <div>
+          <dt><kbd>N</kbd></dt>
+          <dd>New seed</dd>
+        </div>
+        <div>
+          <dt><kbd>S</kbd></dt>
+          <dd>Skip to the end</dd>
+        </div>
+        <div>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt>
+          <dd>Slower, faster</dd>
+        </div>
+        <div>
+          <dt><kbd>M</kbd></dt>
+          <dd>Run the stability sweep</dd>
+        </div>
+        <div>
+          <dt><kbd>T</kbd></dt>
+          <dd>Switch light and dark</dd>
+        </div>
+        <div>
+          <dt><kbd>?</kbd></dt>
+          <dd>Show this list</dd>
+        </div>
+      </dl>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
