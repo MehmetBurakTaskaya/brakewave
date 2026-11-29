@@ -17,8 +17,8 @@ So I put the same thirty-six drivers on three copies of a circular road, changed
 ## What you are looking at
 
 - **Three lanes, one seed.** Every lane has the same drivers in the same order; the seed decides how each of them differs from the average. Only the driving style differs between lanes: tailgaters, typical drivers, smooth drivers, plus hesitant and pushy ones in the dropdown.
-- **The road.** Each ring is cut open and laid flat, so cars leave on the right and come back on the left. Dark cars are at cruising speed, amber cars are held up, hollow cars are smoothing cars. The small triangle marks the driver who will tap the brakes ten seconds in. Click any car to make that driver brake, in all three lanes.
-- **The space-time diagram.** Under each road, position runs across and time runs down. Every car draws a line: faint while it moves freely, amber while it is held up. A jam is an amber band, and the band leans left, against the traffic.
+- **The road.** Each ring is cut open and laid flat, so cars leave on the right and come back on the left. Dark cars are at cruising speed, red cars are held up, hollow cars are smoothing cars. The small triangle marks the driver who will tap the brakes ten seconds in. Click any car to make that driver brake, in all three lanes.
+- **The space-time diagram.** Under each road, position runs across and time runs down. Every car draws a line: faint while it moves freely, red while it is held up. A jam is a red band, and the band leans left, against the traffic.
 - **Readouts.** Average speed since the start, flow in cars per hour, the measured speed of the wave, how long the average car has stood still, and how often someone needed emergency braking.
 - **Stability maps.** A Web Worker per lane repeats the experiment on 594 small rings, sweeping density against headway, and paints where a tap dies out and where it grows. A ring marks where each lane currently sits.
 

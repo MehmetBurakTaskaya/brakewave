@@ -13,7 +13,7 @@ const LEVELS = 12;
 
 /**
  * How "held up" a car is, from 0 (at or near the speed the lane cruised at before the tap)
- * to 1 (crawling or stopped). This one number picks the colour everywhere: ink at 0, amber at 1.
+ * to 1 (crawling or stopped). This one number picks the colour everywhere: ink at 0, red at 1.
  */
 export function slowness(speed: number, cruise: number): number {
   const t = (0.8 - speed / Math.max(cruise, 0.1)) / 0.6;
@@ -291,7 +291,7 @@ export class LaneView {
     }
     for (let level = 0; level < LEVELS; level++) {
       const t = level / (LEVELS - 1);
-      // Free-moving cars leave a faint trace; the slower a car, the heavier and more amber.
+      // Free-moving cars leave a faint trace; the slower a car, the heavier and more red.
       ctx.strokeStyle = blend(ink, accent, Math.min(1, t * 1.6), 0.2 + 0.8 * Math.min(1, t * 1.6));
       ctx.lineWidth = 0.9 + 0.9 * t;
       ctx.stroke(paths[level]);

@@ -76,7 +76,7 @@ export function drawStabilityMap(
     for (let column = 0; column < columns; column++) {
       const value = amplitudes[row * columns + column];
       if (Number.isNaN(value) || value <= UNSTABLE_ABOVE) continue;
-      // From a pale wash for a ripple that will not die to full amber for stop-and-go.
+      // From a pale wash for a ripple that will not die to full red for stop-and-go.
       ctx.fillStyle = blend(surface, accent, 0.3 + 0.7 * Math.min(1, value));
       const x0 = Math.round(LEFT + column * cellW);
       const y0 = Math.round(TOP + row * cellH);

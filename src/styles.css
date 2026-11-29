@@ -2,13 +2,13 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 
 :root {
-  --paper: #eef1f3;
-  --surface: #fafbfc;
-  --ink: #18202b;
-  --muted: #5d6978;
-  --line: #c8d0d8;
-  --accent: #f0a500;
-  --on-accent: #18202b;
+  --paper: #edeef0;
+  --surface: #f9f9fa;
+  --ink: #1b1d22;
+  --muted: #62666f;
+  --line: #cdd0d5;
+  --accent: #d42a2a;
+  --on-accent: #ffffff;
 
   --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -25,13 +25,13 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #10151c;
-  --surface: #171e27;
-  --ink: #e8ecf1;
-  --muted: #8f9bab;
-  --line: #2f3a47;
-  --accent: #ffb627;
-  --on-accent: #10151c;
+  --paper: #121316;
+  --surface: #1a1c20;
+  --ink: #eceef1;
+  --muted: #969aa3;
+  --line: #33363d;
+  --accent: #ff5a52;
+  --on-accent: #121316;
   color-scheme: dark;
 }
 

@@ -17,8 +17,8 @@ Ben de aynı otuz altı sürücüyü dairesel bir yolun üç kopyasına koydum, 
 ## Ekranda ne var
 
 - **Üç şerit, tek tohum (seed).** Her şeritte aynı sürücüler aynı sırayla durur; her birinin ortalamadan ne kadar saptığını tohum belirler. Şeritler arasında değişen tek şey sürüş tarzı: dipten gidenler (Tailgaters), tipik sürücüler, sakin sürücüler; açılır menüde ayrıca çekingenler ve aceleciler var.
-- **Yol.** Her çember kesilip düz serilmiştir; arabalar sağdan çıkar, soldan geri girer. Koyu arabalar seyir hızında, kehribar arabalar yavaşlamış ya da durmuş, içi boş arabalar yumuşatıcı arabalardır. Küçük üçgen, onuncu saniyede frene dokunacak sürücüyü gösterir. Herhangi bir arabaya tıklarsanız o sürücü üç şeritte birden fren yapar.
-- **Uzay-zaman diyagramı.** Her yolun altında konum yatay, zaman aşağı doğru akar. Her araba bir çizgi bırakır: serbest giderken soluk, yavaşladığında kehribar. Sıkışıklık kehribar bir bant olarak görünür ve bant sola, yani trafiğin tersine yatar.
+- **Yol.** Her çember kesilip düz serilmiştir; arabalar sağdan çıkar, soldan geri girer. Koyu arabalar seyir hızında, kırmızı arabalar yavaşlamış ya da durmuş, içi boş arabalar yumuşatıcı arabalardır. Küçük üçgen, onuncu saniyede frene dokunacak sürücüyü gösterir. Herhangi bir arabaya tıklarsanız o sürücü üç şeritte birden fren yapar.
+- **Uzay-zaman diyagramı.** Her yolun altında konum yatay, zaman aşağı doğru akar. Her araba bir çizgi bırakır: serbest giderken soluk, yavaşladığında kırmızı. Sıkışıklık kırmızı bir bant olarak görünür ve bant sola, yani trafiğin tersine yatar.
 - **Göstergeler.** Başlangıçtan beri ortalama hız, saatteki araç akışı, dalganın ölçülen hızı, ortalama arabanın ne kadar süre durduğu ve kaç kez acil fren gerektiği.
 - **Kararlılık haritaları.** Her şerit için bir Web Worker aynı deneyi 594 küçük çemberde tekrarlar, yoğunluğa karşı takip süresini tarar ve dokunuşun nerede sönüp nerede büyüdüğünü boyar. Halka, o şeridin şu an nerede durduğunu gösterir.
 
