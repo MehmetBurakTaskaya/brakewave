@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <style>
+    text { font-family: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif; fill: #18202b; }
+    .title { font-size: 104px; font-weight: 720; font-stretch: 68%; letter-spacing: -1px; }
+    .name { font-size: 28px; font-weight: 650; font-stretch: 75%; }
+    .speed { font-size: 28px; font-weight: 650; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+    .note { font-size: 20px; font-weight: 500; fill: #5d6978; }
+  </style>
+  <rect width="1280" height="640" fill="#eef1f3" />
+  <text class="title" x="72" y="150">Why do traffic jams</text>
+  <text class="title" x="72" y="250">appear out of nowhere?</text>
+
+  <!-- Bar lengths are median average speeds over 100 seeds at default settings (npm run measure). -->
+  <g transform="translate(72 330)">
+    <text class="name" x="0" y="26">Tailgaters</text>
+    <rect x="230" y="4" width="591" height="30" rx="15" fill="#18202b" />
+    <text class="speed" x="839" y="28">26 km/h</text>
+
+    <text class="name" x="0" y="96">Typical drivers</text>
+    <rect x="230" y="74" width="729" height="30" rx="15" fill="#18202b" />
+    <text class="speed" x="977" y="98">33 km/h</text>
+
+    <text class="name" x="0" y="166">Smooth drivers</text>
+    <rect x="230" y="144" width="800" height="30" rx="15" fill="#f0a500" />
+    <text class="speed" x="1048" y="168">36 km/h</text>
+  </g>
+
+  <text class="note" x="72" y="582">Average speed in the five minutes around one tap on the brakes. Same road, same drivers, 100 seeds.</text>
+</svg>
