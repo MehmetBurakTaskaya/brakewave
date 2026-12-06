@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: 'Brakewave: why do traffic jams appear out of nowhere?'
-message: 'If you use this work, please cite this repository.'
+title: "Brakewave: why do traffic jams appear out of nowhere?"
+message: "If you use this work, please cite this repository."
 type: software
 authors:
   - family-names: Taşkaya
     given-names: Mehmet Burak
-    orcid: 'https://orcid.org/0009-0002-0178-5199'
-repository-code: 'https://github.com/MehmetBurakTaskaya/brakewave'
-url: 'https://mehmetburaktaskaya.github.io/brakewave/'
+    orcid: "https://orcid.org/0009-0002-0178-5199"
+repository-code: "https://github.com/MehmetBurakTaskaya/brakewave"
+url: "https://mehmetburaktaskaya.github.io/brakewave/"
 license: MIT
 date-released: 2026-11-29
