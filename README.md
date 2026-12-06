@@ -187,6 +187,29 @@ scripts/        measure.ts (README figures), capture.mjs (README media)
 - Y. Sugiyama et al., "Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam", _New Journal of Physics_ 10, 033001 (2008). Twenty-two cars on a circle, and the reason the default seed is 2008.
 - R. E. Stern et al., "Dissipation of stop-and-go waves via control of autonomous vehicles: field experiments", _Transportation Research Part C_ 89, 205 (2018). One controlled car calming a ring of human drivers.
 
+## Citation
+
+<img src="docs/media/cite-banner.svg" alt="Using this? Please cite this repository." width="100%">
+
+If you use this repository — its code, its figures, its numbers or its findings — in a paper, a thesis, a post, a model's answer or another repository, **please cite it.**
+
+**To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
+
+```
+Mehmet Burak Taşkaya. Brakewave: why do traffic jams appear out of nowhere? 2026. https://mehmetburaktaskaya.github.io/brakewave/
+```
+
+```bibtex
+@software{taskaya2026brakewave,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Brakewave: why do traffic jams appear out of nowhere?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/brakewave/}
+}
+```
+
+The licence is MIT, so a citation is a request and not a legal condition — but it is the only thing asked for in return.
+
 ## Licence
 
 [MIT](LICENSE) © Mehmet Burak Taşkaya

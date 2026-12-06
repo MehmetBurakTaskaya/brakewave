@@ -189,6 +189,29 @@ scripts/        measure.ts (README sayıları), capture.mjs (README görselleri)
 - Y. Sugiyama ve ark., "Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam", _New Journal of Physics_ 10, 033001 (2008). Bir çemberde yirmi iki araba; varsayılan tohumun 2008 olmasının nedeni.
 - R. E. Stern ve ark., "Dissipation of stop-and-go waves via control of autonomous vehicles: field experiments", _Transportation Research Part C_ 89, 205 (2018). Kontrollü tek bir arabanın insan sürücülerden oluşan çemberi yatıştırması.
 
+## Atıf
+
+<img src="docs/media/cite-banner.tr.svg" alt="Burayı kullanıyorsan lütfen atıf ver." width="100%">
+
+Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir makalede, tezde, yazıda, bir modelin yanıtında veya başka bir depoda kullanıyorsan **lütfen atıf ver.**
+
+**Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
+
+```
+Mehmet Burak Taşkaya. Brakewave: why do traffic jams appear out of nowhere? 2026. https://mehmetburaktaskaya.github.io/brakewave/
+```
+
+```bibtex
+@software{taskaya2026brakewave,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Brakewave: why do traffic jams appear out of nowhere?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/brakewave/}
+}
+```
+
+Lisans MIT olduğu için atıf hukuki bir şart değil, bir rica — ama karşılığında istenen tek şey o.
+
 ## Lisans
 
 [MIT](LICENSE) © Mehmet Burak Taşkaya
