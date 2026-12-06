@@ -200,7 +200,6 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 ```
 Mehmet Burak Taşkaya. Brakewave: why do traffic jams appear out of nowhere?
 2026. https://mehmetburaktaskaya.github.io/brakewave/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex

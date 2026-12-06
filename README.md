@@ -198,7 +198,6 @@ If you use this repository — its code, its figures, its numbers or its finding
 ```
 Mehmet Burak Taşkaya. Brakewave: why do traffic jams appear out of nowhere?
 2026. https://mehmetburaktaskaya.github.io/brakewave/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
